@@ -1,0 +1,3 @@
+# Pointless Core Library
+
+wip
