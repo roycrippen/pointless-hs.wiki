@@ -36,7 +36,50 @@ The Core library currently contains more than 140 functions.
 
 ---
 
-[toc]
+| Primitive    | Description    |
+| ------------ | -------------- |
+| [pop](#pop-x-) |                  | Removes X from top of the stack.
+| [dup](#dup-x-x-x)                 | Pushes an extra copy of X onto stack.
+| [dip](#dip-x-p-x)                 | Saves X, executes P, pushes X back.
+| [cons](#cons-x-a-b)               | Aggregate B is aggregate A with a new member X at the front.
+| [uncons](#uncons-a-f-r)           | F and R are the first and the rest of non-empty aggregate A. 
+| [concat](#concat-s-t-u)           | Sequence U is the concatenation of sequences S and T. 
+| [+](#e-f-k)                       | Float K is the result of adding float E to float F.
+| [-](#-e-f-k)                      | Float K is the result of subtracting float F from float E.  
+| [*](#e-f-k-1)                     | Float K is the product of floats E and F.  
+| [/](#e-f-k-2)                     | Float K is the ratio of floats E and F. 
+| [%](#e-f-k-3)                     | Float K is the remainder of dividing E by F.  
+| [=](#x-y-b)                       | Tests whether X equal to Y.
+| [!=](#x-y-b-1)                    | Tests whether X not equal to Y.
+| [<=](#x-y-b-2)                    | Tests whether X less than or equal to Y.
+| [>=](#x-y-b-3)                    | Tests whether X greater than or equal to Y.
+| [<](#x-y-b-4)                     | Tests whether X less than Y.
+| [>](#x-y-b-5)                     | Tests whether X greater than Y.
+| [and](#and-x-y-b)                 | B is the logical conjunction for truth values X and Y. 
+| [or](#or-x-y-b)                   | B is the logical disjunction for truth values X and Y. 
+| [null](#null-x-b)                 | Tests for empty aggregate X or zero numeric. 
+| [list?](#list-x-b)                | Tests whether X is a list.
+| [string?](#string-x-b)            | Tests whether X is a string.
+| [number?](#number-x-b)            | Tests whether X is a number.
+| [stack](#stack-x-y-z-x-y-z-z-y-x) | Pushes the stack as a list.
+| [unstack](#unstack-x-y-y-x)       | The list [X Y ..] becomes the new stack.
+| [show](#show-x-s)                 | Converts item X to a string. Works all types except functions.
+| [eval](#eval-p-)                  | Executes P without popping [P]. So, [P] eval == [P] P.
+| [exec](#exec-p-)                  | Executes P. So, [P] exec == P.
+| [ifte](#ifte-b-t-f-)              | Executes B. If that yields true, then executes T else executes F.
+| [linrec](#linrec-p-t-r1-r2-)      | Executes P. If that yields true, executes T. Else executes R1, recurses, executes R2.  
+| [define](#define-s-p-)            | Defines P as a function named from string S. 
+| [tx](#tx-x-)                      | Transmits X from stack to stdout. 
+| [put](#put-x-)                    | Writes X to output buffer, pops X off stack. 
+| [putch](#putch-n-)                | Writes numeric N character whose ASCII is N to output buffer. 
+| [sqrt](#sqrt-f-f)                 | Returns square root of float F. 
+| [sin](#sin-f-f)                   | Returns sin of float F in radians.
+| [cos](#cos-f-f)                   | Returns cos of float F in radians.
+| [tan](#tan-f-f)                   | Returns tan of float F in radians.
+| [_libopen](#_libopen-s-)          | Load library in fully qualified file S. USE Core library function libload instead.   
+| [_runtests](#_runtests-s-)        | Run tests inside {} in fully qualified file S. USE Core library function run-tests instead.
+
+
 
 ### pop :: ( X -> -- ) 
 Removes X from top of the stack. Error if X not on the stack.  
