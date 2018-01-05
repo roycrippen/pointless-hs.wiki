@@ -38,7 +38,7 @@ The Core library currently contains more than 140 functions.
 
 | Primitive    | Description    |
 | ------------ | -------------- |
-| [pop](#pop-x)                     | Removes X from top of the stack.
+| [pop](#pop-x-1)                     | Removes X from top of the stack.
 | [dup](#dup-x-x-x)                 | Pushes an extra copy of X onto stack.
 | [dip](#dip-x-p-x)                 | Saves X, executes P, pushes X back.
 | [cons](#cons-x-a-b)               | Aggregate B is aggregate A with a new member X at the front.
