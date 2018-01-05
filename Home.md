@@ -4,4 +4,5 @@
 Pointless is a small but powerful stack based concatenative programming language inspired by the [Joy](https://en.wikipedia.org/wiki/Joy_(programming_language)) Programming language. 
 
 Pointless language [primitives](https://github.com/roycrippen/pointless-hs/wiki/Primitives)
+
 Pointless language [core library](https://github.com/roycrippen/pointless-hs/wiki/Core)
