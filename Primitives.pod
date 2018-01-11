@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="file:////home/crippenre/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.3.1/node_modules/@shd101wyy/mume/dependencies/katex/katex.min.css">
+  <link rel="stylesheet" href="file:////home/crippenre/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.3.2/node_modules/@shd101wyy/mume/dependencies/katex/katex.min.css">
 
 
 
@@ -853,6 +853,12 @@
         </tr>
         <tr>
           <td>
+            <a href="#size-a-i">size</a>
+          </td>
+          <td>Integer I is the number of elements of aggregate A.</td>
+        </tr>
+        <tr>
+          <td>
             <a href="#e-f-k">+</a>
           </td>
           <td>Float K is the result of adding float E to float F.</td>
@@ -1123,6 +1129,26 @@
 
     <p>Sequence U is the concatenation of sequences S and T.
       <br> Example usage:</p>
+    <pre class="language-text">    {
+      [&quot;ab&quot; &quot;cd&quot; concat] &quot;abcd&quot; assert 
+      [[1 2] [3 4] concat] [1 2 3 4] assert
+    }
+    &quot;ab&quot; &quot;cd&quot; concat    $ put &quot;abcd&quot; on the stack
+    [1 2] [3 4] concat  $ puts [1 2 3 4] on the stack
+    newstack            $ clears the stack
+</pre>
+    <h3 class="mume-header" id="size-a-i">size :: ( A -&gt; I )</h3>
+
+    <p>Integer I is the number of elements of aggregate A.
+      <br> Example usage:</p>
+    <pre class="language-text">    {
+      [&quot;abc&quot; size] 3 assert 
+      [[1 2 3] size] 3 assert
+    }
+    &quot;abc&quot; size    $ put 3 on the stack
+    [1 2 3] size  $ puts 3 on the stack
+    newstack      $ clears the stack
+</pre>
     <h3 class="mume-header" id="e-f-k">+ :: ( E F -&gt; K )</h3>
 
     <p>Float K is the result of adding float E to float F.
